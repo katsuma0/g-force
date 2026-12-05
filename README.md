@@ -20,5 +20,5 @@ Heads up: iPhone accelerometers top out around 8 G on older models and 16 G on n
 ## Tests
 
 ```bash
-xcodebuild test -project GForce.xcodeproj -scheme GForce -destination "platform=iOS Simulator,name=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [^(]*' | sed 's/ *$//')"
+xcodebuild test -project GForce.xcodeproj -scheme GForce -destination "id=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')"
 ```
